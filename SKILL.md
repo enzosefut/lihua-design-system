@@ -1,5 +1,7 @@
 ---
 name: lihua-design-system
+metadata:
+  author: "Jinglin"
 description: 为梨花 App 设计提供指定 Figma 源库的组件变体、全量本地 PNG 切图、使用指南、文字样式、设计变量与节点属性。配合梨花 UI 技能进行 ImageGen 参考选择、可编辑 Figma 实例制作和规范复核。只有用户要求更新时才同步本地快照。
 ---
 
