@@ -1,0 +1,1 @@
+{"id":"119:402","name":"style=bar","type":"COMPONENT","x":20,"y":45,"w":375,"h":8,"visible":true,"r":0,"layout":"VERTICAL","gap":0,"pad":[0,0,0,0],"sizing":["FIXED","FIXED"],"bound":{"fills":[{"type":"VARIABLE_ALIAS","id":"VariableID:34:3"}]},"key":"7d59eb1adc1edf271e312886cc2e75c331280a91","properties":{"style":"bar"},"children":[]}

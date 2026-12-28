@@ -1,0 +1,1085 @@
+{
+  "schema": 1,
+  "file_key": "05gUNwjkjMts6RdEfBaWs8",
+  "decisions": {
+    "01": "保留父组件原有的嵌套属性覆盖，按同一父组件、对应槽位及所选子变体的真实属性检查。例如列表和通知浮窗内的小按钮左右各 12 px，其他独立小按钮按母版左右各 16 px。新增覆盖需符合适用规则。",
+    "02": "列表与弹窗外框宽度可随屏幕和父容器变化。居中弹窗默认按左右各 16 px 的页面留白适配，底部弹窗随屏宽。保留内部文字样式、内边距、变体结构和按钮高度。",
+    "03": "列表保持所选 64 或 88 px 行高。长文优先调整外部布局或按适用规则处理显示，增高仅在当前需求明确要求时采用。排字、嵌套组件与操作区继续遵守原规范。",
+    "04": "图片型居中弹窗可根据素材比例调整高度。保留标题、正文、关闭入口和原有按钮组合的结构与样式，保持素材比例并检查裁切。纯图片弹窗保留原结构。",
+    "05": "标签保留所选样式的颜色绑定。默认仅使用库内 9 种样式，业务确需新增配色时单独确认，使用现有语义变量配对。",
+    "06": "头像使用库内 16、20、24、32、48、56、64、80 px 规格。同组同位置尺寸一致。新尺寸仅按明确的特殊需求处理。",
+    "07": "容器组件外框可随屏幕或父容器宽度调整，包括标题栏、底部页签、输入框、分段按钮、子标题、通知浮窗、说明卡和通告栏。保留内部字号、间距、圆角和该变体的高度规则。菜单宽度使用规则 09。",
+    "08": "单行输入框保持 48 px。多行默认 120 px，长内容优先在内部滚动。有明确完整展示要求时可增高，保留字数提示和文字样式规则。",
+    "09": "菜单默认宽 168 px，各项高 48 px，单行超出时按指南末尾省略。确需完整展示操作含义可加宽，核对所有选项、分割线、按压区域是否跟随，五项菜单留意内部项原本为固定宽度。",
+    "10": "双列卡片图文的标题和描述默认各最多 2 行。平铺图文的标题默认最多 2 行，2、3 列描述最多 1 行，4 列默认不显示描述。超出用末尾省略，保留字号。明确要求完整展示的文案按需求处理。",
+    "11": "常规型通知浮窗以一行标题、最多两行描述为默认，外框高度随内容变化。氛围型默认高 88 px，需要增高时同步调整背景覆盖，并检查裁切。两种均保留状态栏下方 8 px 间隔。",
+    "12": "未读数量为 0 时隐藏红点。数字款在 1 至 99 显示实际数量，超过 99 显示 99+。数字款最小宽度和高度均为 24 px，宽度随文字变化。只提示有更新时选 12 × 12 的无数字红点。",
+    "13": "子页签超出 2 至 5 项预设可追加同款页签项并横向滚动。菜单可追加现有同类菜单项，保留危险操作在末尾。分段按钮超出 3 项改用子页签，标题栏页签默认保留 2 或 3 项，一级底部页签默认保留 5 项。轮播超过 5 项优先考虑数字分页等适合当前内容的方式。",
+    "14": "可在保留真实实例及绑定的前提下，调整表达业务内容或状态所需的未公开属性，例如轮播高亮、进度填充和滑块、无上限输入框的计数区显隐、业务图片和占位图标。保留字号、关键高度、既定间距和样式绑定。禁止任意改造组件内部、解除实例关联或修改共享母版。实例能力受限时记录具体缺口。"
+  },
+  "families": {
+    "38:9": {
+      "name": "03 Control 控制类/Button 按钮",
+      "width": "content",
+      "height": "fixed",
+      "rules": [
+        "01",
+        "14"
+      ],
+      "protect": [
+        "paddingLeft",
+        "paddingRight",
+        "paddingTop",
+        "paddingBottom",
+        "cornerRadius",
+        "opacity"
+      ],
+      "fixed": "大、中、小高度为 48、40、32 px。字号与行高为 20/28、18/26、16/22，字重分别为 Semibold、Semibold、Medium。保留单行、原色绑定和主体圆角 24、20、16，独立按钮缩放为 1。按压黑色覆盖层为 10%，禁用整体为 40%。",
+      "editable": "文案、合法规格与状态可以调整。宽度跟随文案或填充父容器。",
+      "review": "按压态外壳圆角和内部可见主体分开读回。独立按钮左右各 16 px，列表和通知浮窗内小按钮各 12 px，以对应父组件槽位记录为依据。先调外围排版，勿压缩按钮高度或字号。"
+    },
+    "56:455": {
+      "name": "01 Navigation 导航类/Subtab 子页签",
+      "width": "container",
+      "height": "fixed",
+      "rules": [
+        "07",
+        "13",
+        "14"
+      ],
+      "protect": [
+        "itemSpacing"
+      ],
+      "fixed": "页签区高 56。胶囊高 40，字 18/26，项距 8。文字款字 22/32，项距 24，指示器 16 × 4。单行横滑首尾各留 16，下方内容无边距时与页签至少留 8。",
+      "editable": "按分类层级选文字或胶囊，可换文案、选中项与未选胶囊底色。按内容计算各项宽度。",
+      "review": "2 至 5 项可选预设，更多沿用同款子项横滑并检查首尾留白。窄屏保留可滚动区域。"
+    },
+    "58:137": {
+      "name": "02 Container 容器类/Dialog 弹窗",
+      "width": "container",
+      "height": "conditional",
+      "rules": [
+        "01",
+        "02",
+        "04",
+        "14"
+      ],
+      "protect": [
+        "paddingLeft",
+        "paddingRight",
+        "paddingTop",
+        "paddingBottom",
+        "itemSpacing",
+        "cornerRadius"
+      ],
+      "fixed": "文字型标题 24/34、正文 20/28，正文左右各留 24。常规可见容器圆角 32；操作区左右各 16，按钮高 48，双按钮距 8。",
+      "editable": "可换标题、正文、图片或插画，按用途选择变体和原有按钮组合。文字型随内容增高，图片型可按素材比例调整。",
+      "review": "以所选变体为准检查主要可见圆角及内边距，纯图片或插画外壳可为 0。纯图片变体保留关闭入口。检查蒙层及按钮实测尺寸，不把示例总高套到所有变体。"
+    },
+    "62:325": {
+      "name": "02 Container 容器类/Sheet 底部弹窗",
+      "width": "container",
+      "height": "conditional",
+      "rules": [
+        "01",
+        "02",
+        "14"
+      ],
+      "protect": [
+        "paddingTop",
+        "paddingBottom",
+        "topLeftRadius",
+        "topRightRadius",
+        "bottomLeftRadius",
+        "bottomRightRadius"
+      ],
+      "fixed": "上圆角各 32、下圆角各 0，内容区左右各 16。标题区按当前变体保持 56 或 82 px。操作区按钮高 48。",
+      "editable": "选择白或灰底、标题款式、操作区显隐。在内容插槽放入业务内容并移除占位，宽随屏幕。hug 随内容高，50% 半屏，full 适用较长内容。",
+      "review": "50% 随实际屏高，full 按指南不超过屏高 90%，长内容在内容区滚动。保留单层蒙层及同一份手势条。核对标题区域的文字是否溢出或遮挡操作。"
+    },
+    "86:361": {
+      "name": "Icon/02 placeholder 图标占位",
+      "width": "fixed",
+      "height": "fixed",
+      "rules": [
+        "01",
+        "14"
+      ],
+      "protect": [],
+      "fixed": "图标占位 24 × 24，按所在父件的槽位交付。",
+      "editable": "从可用图标中替换，保留对应交互区。",
+      "review": "换成真实业务图标后重新回读节点。仅靠通用占位图不能通过正式审查。"
+    },
+    "292:711": {
+      "name": "Icon/01 icon button 图标按钮",
+      "width": "fixed",
+      "height": "fixed",
+      "rules": [
+        "01",
+        "14"
+      ],
+      "protect": [
+        "cornerRadius"
+      ],
+      "fixed": "独立图标按钮点击区 40 × 40，内图标 24 × 24，保持按钮形状和关联。",
+      "editable": "从源组件库替换嵌套图标，按语义选图标颜色。",
+      "review": "确认交付画板已替换占位图标，父组件已有槽位时按实际结构核对点击区。"
+    },
+    "86:709": {
+      "name": "03 Control 控制类/Menu 菜单",
+      "width": "conditional",
+      "height": "content",
+      "rules": [
+        "09",
+        "13",
+        "14"
+      ],
+      "protect": [
+        "paddingTop",
+        "paddingBottom",
+        "cornerRadius"
+      ],
+      "fixed": "默认宽 168，圆角 16，菜单项高 48，文案 20/28、单行。危险操作用警告样式置末。",
+      "editable": "选择动作或选择菜单、已有数量、文案、图标与业务状态。可同类追加菜单项，随项数增高。",
+      "review": "超出先省略，确需完整展示才加宽。回读各行、分割线、按压区，五项菜单尤其要核对固定宽子层，保持当前样式与间距。"
+    },
+    "92:466": {
+      "name": "01 Navigation 导航类/Titlebar 标题栏",
+      "width": "container",
+      "height": "fixed",
+      "rules": [
+        "07",
+        "13",
+        "14"
+      ],
+      "protect": [],
+      "fixed": "导航区高 56。保留变体的文字样式、页签间距 24 和已有状态栏。二级保留返回入口。标题和页签单行，超长末尾省略。",
+      "editable": "按页面选层级与背景，可换标题、页签、当前项、右侧图标或关掉二级页标题。",
+      "review": "标题栏页签维持 2 或 3 项。右侧使用 1 至 3 个 24 px 单色图标，320 px 屏且三页签时建议短文案、最多两个右置操作，其余收入更多。"
+    },
+    "92:907": {
+      "name": "01 Navigation 导航类/Bottom tab 底部页签",
+      "width": "container",
+      "height": "fixed",
+      "rules": [
+        "07",
+        "13",
+        "14"
+      ],
+      "protect": [],
+      "fixed": "一级底部五项等分，保留现有入口及顺序。页签区高 49，手势区高 34，文字 22/32。只高亮当前项。",
+      "editable": "整体跟随屏宽，可切换当前项。二级页面隐藏底部页签。",
+      "review": "祖先已有手势条时避免重复，五项等分的源自动布局结果可保留。"
+    },
+    "94:317": {
+      "name": "03 Control 控制类/Switch 开关",
+      "width": "fixed",
+      "height": "fixed",
+      "rules": [
+        "01",
+        "14"
+      ],
+      "protect": [
+        "paddingLeft",
+        "paddingRight",
+        "paddingTop",
+        "paddingBottom",
+        "cornerRadius"
+      ],
+      "fixed": "52 × 28，滑块 24 × 24。保留所选状态的颜色、圆角、内边距和滑块结构。",
+      "editable": "按业务选择开或关，通过状态变体更新滑块位置。",
+      "review": ""
+    },
+    "94:433": {
+      "name": "03 Control 控制类/Segmented button 分段按钮",
+      "width": "container",
+      "height": "fixed",
+      "rules": [
+        "07",
+        "13",
+        "14"
+      ],
+      "protect": [
+        "itemSpacing"
+      ],
+      "fixed": "外框高 64、轨道高 48、选项高 40，项等宽，文字 18/26、单行省略。",
+      "editable": "调整可用宽度、两三项规格、选项文案与当前选中项。",
+      "review": "两项每项建议最多 7 字、三项最多 4 字。更多项改用子页签。保留自动等分产生的小数。"
+    },
+    "95:321": {
+      "name": "06 Feedback 反馈与提示类/Popover 气泡提醒",
+      "width": "content",
+      "height": "content",
+      "rules": [
+        "14"
+      ],
+      "protect": [],
+      "fixed": "文字 18/26，保留主体内边距、圆角和尖角几何。尖角对准目标，避开按钮文案及操作区域。",
+      "editable": "文字随内容撑开，按背景选颜色，按目标位置选尖角方向和左中右对齐。",
+      "review": "引用源文字宽度上限并检查可读性。需连续操作或长说明时使用指南中的适合组件。"
+    },
+    "97:760": {
+      "name": "01 Navigation 导航类/Carousel 轮播",
+      "width": "container",
+      "height": "fixed",
+      "rules": [
+        "07",
+        "13",
+        "14"
+      ],
+      "protect": [
+        "itemSpacing"
+      ],
+      "fixed": "指示器区高 24，项距 8。圆点普通 8 × 8，选中 16 × 8；条形高 4，随容器等分。保留状态颜色绑定。",
+      "editable": "选择 2 至 5 项、圆点或条形，并根据真实位置高亮。独图可省略指示器。",
+      "review": "库的 8 个母版只示范首项高亮。非首项可按规则 14 同步当前与旧项的状态样式。超过五项按规则 13。"
+    },
+    "97:920": {
+      "name": "04 Views 展示类/Red dot 红点",
+      "width": "conditional",
+      "height": "fixed",
+      "rules": [
+        "12",
+        "14"
+      ],
+      "protect": [
+        "cornerRadius"
+      ],
+      "fixed": "无数字款 12 × 12；数字款高 24、最小宽 24，数字 16/22，保留圆角和同一语义红色。",
+      "editable": "按数量更新文案，数字款宽随数字变化，按规则 12 显隐。",
+      "review": "0 隐藏，1 至 99 实数，超过 99 写 99+。检查数字没有截断。"
+    },
+    "97:953": {
+      "name": "04 Views 展示类/Avatar 头像",
+      "width": "fixed",
+      "height": "fixed",
+      "rules": [
+        "01",
+        "06",
+        "14"
+      ],
+      "protect": [
+        "cornerRadius",
+        "strokeWeight"
+      ],
+      "fixed": "库内 8 档圆头像，宽高相等，圆形裁切、圆角 999、0.5 px 内描边并保留其变量。",
+      "editable": "选择合法尺寸，替换照片和裁切焦点。等比填充并让人物面部清晰。",
+      "review": "同组同位置使用同档尺寸，保持所选变体。如需库外尺寸按规则 06。"
+    },
+    "100:328": {
+      "name": "05 Content/Subtitle 子标题",
+      "width": "container",
+      "height": "fixed",
+      "rules": [
+        "07",
+        "14"
+      ],
+      "protect": [
+        "itemSpacing"
+      ],
+      "fixed": "高 48。L 标题 22/32、右入口 18/26；S 标题 16/22。保留样式、对齐与入口图标。",
+      "editable": "按层级选 L 或 S，改标题。L 有后续内容时可显示或更改右侧入口。",
+      "review": "窄容器回读标题和操作区，确保入口位置及文字可读。"
+    },
+    "101:361": {
+      "name": "03 Control 控制类/Text input 输入框",
+      "width": "container",
+      "height": "conditional",
+      "rules": [
+        "07",
+        "08",
+        "14"
+      ],
+      "protect": [
+        "paddingLeft",
+        "paddingRight",
+        "paddingTop",
+        "paddingBottom",
+        "cornerRadius"
+      ],
+      "fixed": "单行高 48、圆角 24。多行默认高 120、圆角 16。输入文字 20/28，计数 16/22。左右内边距 16。",
+      "editable": "宽度跟随容器，可换提示、录入内容、底色或已填状态。有上限才显示计数，按实际限制与内容填写。",
+      "review": "长内容优先内部滚动。需求明确要求完整展示时才增高多行，检查内容及计数区是否完整。未公开的计数区显隐按规则 14，输入内容不能因容器裁切而无法查看。"
+    },
+    "101:507": {
+      "name": "03 Control 控制类/Checkbox 勾选",
+      "width": "fixed",
+      "height": "fixed",
+      "rules": [
+        "01",
+        "14"
+      ],
+      "protect": [
+        "cornerRadius"
+      ],
+      "fixed": "24 × 24，保留所选状态的勾形、圆角及颜色。",
+      "editable": "按业务选择已勾选或未勾选。需要整行点击时配置外围交互区。",
+      "review": ""
+    },
+    "107:382": {
+      "name": "03 Control 控制类/Progress 进度条",
+      "width": "container",
+      "height": "fixed",
+      "rules": [
+        "07",
+        "14"
+      ],
+      "protect": [
+        "paddingLeft",
+        "paddingRight",
+        "paddingTop",
+        "paddingBottom",
+        "itemSpacing"
+      ],
+      "fixed": "保留选定进度条变体的轨道、滑块规格和文字样式。base、mini、mini active、Default 容器高为 24、24、76、56。",
+      "editable": "外框贴合可用宽度，按实际播放时长同步填充宽度、滑块、时间与播放状态，沿用公开图标槽。",
+      "review": "填充长度及滑块位置按实际轨道宽与播放比例核验，母版里的示例时间和进度不可照抄。"
+    },
+    "861:899": {
+      "name": "04 Views 展示类/Tag 标签",
+      "width": "content",
+      "height": "fixed",
+      "rules": [
+        "05",
+        "14"
+      ],
+      "protect": [
+        "paddingLeft",
+        "paddingRight",
+        "cornerRadius"
+      ],
+      "fixed": "高 22、圆角 4、左右内边距各 4、字号 14/20 Medium。保留所选变体配色绑定。",
+      "editable": "宽随标签文案变化。可从库内 9 种样式选择，浅底用于分类或普通状态，实底红用于需要突出的状态。",
+      "review": "浅底用同色系加深文字与 10% 底色。换色后保留已改文案，添加库外配色按规则 05。"
+    },
+    "110:481": {
+      "name": "02 Container 容器类/List 列表",
+      "width": "container",
+      "height": "conditional",
+      "rules": [
+        "01",
+        "02",
+        "03",
+        "14"
+      ],
+      "protect": [
+        "itemSpacing"
+      ],
+      "fixed": "默认锁定所选行高 64 或 88。标题 20/28，88 副标题 18/26。左右容器距 16，图文距 12，双行文字间距 2；头像版分别为 32 或 56。",
+      "editable": "宽随父容器，配置左侧内容变体、右侧控件，编辑文案、头像或图片。",
+      "review": "确需增高遵循规则 03。父组件内小按钮使用已有 12 px 左右内边距且高 32。长文给右侧动作留空间，保留动作与整行分别点击。"
+    },
+    "110:484": {
+      "name": "03 Control 控制类/Option button 选项按钮",
+      "width": "content",
+      "height": "fixed",
+      "rules": [
+        "14"
+      ],
+      "protect": [
+        "paddingLeft",
+        "paddingRight",
+        "paddingTop",
+        "paddingBottom",
+        "cornerRadius"
+      ],
+      "fixed": "高 48，圆角 8，文字 20/28。保留选中样式的浅底和描边。",
+      "editable": "替换选项文案，宽随文案；按业务选择选中或默认，确认动作独立。",
+      "review": ""
+    },
+    "119:403": {
+      "name": "04 Views 展示类/Divider 分割器",
+      "width": "container",
+      "height": "fixed",
+      "rules": [
+        "07"
+      ],
+      "protect": [],
+      "fixed": "细线占高 1，实际线高 0.5。分隔带高 8。",
+      "editable": "细线起点对齐内容，长度跟随父容器。不同组之间可用整宽分隔带。",
+      "review": "保留源 0.5 px 细线及其对齐，检查导出中的分隔效果。"
+    },
+    "119:414": {
+      "name": "04 Views 展示类/Mask 页面蒙层",
+      "width": "container",
+      "height": "container",
+      "rules": [
+        "07"
+      ],
+      "protect": [],
+      "fixed": "保留所选蒙层的 30%、60% 或 80% 透明度及变量。覆盖当前画板且只叠一次。",
+      "editable": "按页面明暗和是否需要看清底页选档，宽高按实际视口。",
+      "review": "常规模态默认 60%，需要看清对象用 30%，明亮底页仍不足以突出弹窗用 80%。覆盖加载已含蒙层时避免重复。"
+    },
+    "121:493": {
+      "name": "03 Control 控制类/Bottom button 底部按钮",
+      "width": "container",
+      "height": "content",
+      "rules": [
+        "01",
+        "07",
+        "14"
+      ],
+      "protect": [],
+      "fixed": "按钮高 48，双按钮间距 8，操作区左右边距 16，保留安全区和现有手势条。",
+      "editable": "随屏幕宽度，按场景切换背景和按钮组合，编辑文案。整体高度随组合变化。",
+      "review": "默认示例 106 px 包含一排按钮和手势区。使用竖排组合时重新核对安全区和总高度。"
+    },
+    "132:490": {
+      "name": "05 Content/Empty 空状态",
+      "width": "container",
+      "height": "content",
+      "rules": [
+        "07",
+        "14"
+      ],
+      "protect": [
+        "paddingLeft",
+        "paddingRight",
+        "paddingTop",
+        "paddingBottom",
+        "itemSpacing"
+      ],
+      "fixed": "保留插图比例、文字样式及当前变体间距。适用的按钮遵循独立按钮规格。",
+      "editable": "根据场景换标题、正文和插图；只在有明确下一步时显示按钮。宽跟随容器，高随内容。",
+      "review": "优先选择无数据或无网络现有插图，用明确文字说明原因和可做的事。"
+    },
+    "137:634": {
+      "name": "05 Content/Image 图片",
+      "width": "container",
+      "height": "ratio",
+      "rules": [
+        "01",
+        "07",
+        "14"
+      ],
+      "protect": [],
+      "fixed": "保持所选图片比例与实际父组件内的圆角。独立图片沿用当前变体的现有圆角设置。",
+      "editable": "按版式从 1:1、4:3、16:9、3:4、9:16 选择。custom 按素材比例，允许换图、改变等比尺寸和裁切焦点。",
+      "review": "核对可见图片填充与裁切，含字信息保持可见。父组件内的圆角覆盖优先，保持整组图文对齐。"
+    },
+    "139:1138": {
+      "name": "05 Content/Media Card 卡片图文",
+      "width": "container",
+      "height": "content",
+      "rules": [
+        "01",
+        "07",
+        "10",
+        "14"
+      ],
+      "protect": [
+        "paddingLeft",
+        "paddingRight",
+        "itemSpacing"
+      ],
+      "fixed": "双列独立排列，卡片距 8。标准型外边距 16，紧凑型 8。保留图文样式、内层圆角覆盖及现有按钮规格。",
+      "editable": "选择版式；在列插槽追加、删除、移动整张卡片，替换图文和按钮文案或显隐。高度随内容变化。",
+      "review": "标题、描述默认各 2 行，超出末尾省略，字号保持。明确要求完整展示的文案按规则 10。检查窄屏图片裁切及可点击动作。"
+    },
+    "139:1139": {
+      "name": "05 Content/Media Plain 平铺图文",
+      "width": "container",
+      "height": "content",
+      "rules": [
+        "01",
+        "07",
+        "10",
+        "14"
+      ],
+      "protect": [
+        "itemSpacing"
+      ],
+      "fixed": "保留外边距 16、列距 8，2/3/4 列行距依次 8/12/8。纸面示例列宽会随屏宽变化，保留原自动布局。",
+      "editable": "选择 2、3 或 4 列及 1、2 初始行，在同一网格内增删和调序，替换单项图文。",
+      "review": "标题默认最多 2 行。两三列描述默认 1 行，四列默认无描述，四列使用既有 18/26 居中标题。过长末尾省略，明确完整文案除外。"
+    },
+    "149:811": {
+      "name": "01 Navigation 导航类/Status Bar 状态栏",
+      "width": "container",
+      "height": "fixed",
+      "rules": [
+        "07",
+        "14"
+      ],
+      "protect": [
+        "paddingTop",
+        "paddingBottom"
+      ],
+      "fixed": "保留当前平台状态区高 54 和源状态图标结构。和标题栏组合时顶部只保留一份状态栏。",
+      "editable": "随屏宽调整，按背景取 light 或 dark。头图复杂时可加独立顶部渐变蒙层。",
+      "review": "检查时间、信号和电量是否清楚，并按实际平台安全区核对。"
+    },
+    "149:819": {
+      "name": "01 Navigation 导航类/Home Indicator 底部手势条",
+      "width": "container",
+      "height": "fixed",
+      "rules": [
+        "07"
+      ],
+      "protect": [],
+      "fixed": "保留当前平台手势区高 34、手势线 144 × 5 和居中关系，同一区域仅保留一份。",
+      "editable": "宽随屏幕，按背景选择 light 或 dark。已有底部页签、按钮或弹窗包含时不重复添加。",
+      "review": "手势线有旋转，使用实际边界核对居中和可点击内容位置。"
+    },
+    "238:694": {
+      "name": "Illustration 插图",
+      "width": "ratio",
+      "height": "ratio",
+      "rules": [
+        "14"
+      ],
+      "protect": [],
+      "fixed": "保持插图原有比例、颜色与画法，140 × 140 为库的示例尺寸。",
+      "editable": "按原因选择无数据或无网络插图。配合文字和重试入口。",
+      "review": "插图可等比适应布局，查看人物、边界与文字的实际关系。"
+    },
+    "245:681": {
+      "name": "02 Container 容器类/Notification banner 通知浮窗",
+      "width": "container",
+      "height": "conditional",
+      "rules": [
+        "01",
+        "07",
+        "11",
+        "14"
+      ],
+      "protect": [
+        "paddingLeft",
+        "paddingRight",
+        "paddingTop",
+        "paddingBottom",
+        "cornerRadius"
+      ],
+      "fixed": "与状态栏间距 8，容器圆角 16。保留 56 px 头像、标题 20/28、正文 18/26、按钮高 32 和已有嵌套覆盖。",
+      "editable": "可按父容器调整宽度、选择常规型或氛围型，换文案、头像、按钮文案。常规型随内容调整高度。",
+      "review": "常规型一行标题、最多两行描述，指南实例高 114。氛围型默认高 88，变宽或增高时核对背景覆盖和裁切。"
+    },
+    "261:656": {
+      "name": "06 Feedback 反馈与提示类/Toast 即时提醒",
+      "width": "conditional",
+      "height": "conditional",
+      "rules": [
+        "14"
+      ],
+      "protect": [
+        "paddingLeft",
+        "paddingRight",
+        "paddingTop",
+        "paddingBottom",
+        "itemSpacing",
+        "cornerRadius"
+      ],
+      "fixed": "图文型保持 160 × 160。保留 20/28 文字、深色底板和一级反色文字及图标。成功用对勾，失败用叉号。",
+      "editable": "纯文字样式随文案变化，沿用组件的最大宽。改写明确反馈结果或切换状态。",
+      "review": "需要处理的错误，在对应位置持续提示。禁止为完整显示文案而缩小字号或图文型容器。"
+    },
+    "266:714": {
+      "name": "Icon/live streaming 直播中",
+      "width": "fixed",
+      "height": "fixed",
+      "rules": [
+        "01",
+        "14"
+      ],
+      "protect": [],
+      "fixed": "直播图标保留库内图形和语义红。独立 24 × 24，直播标记内已有 16 × 16 的嵌套规格。",
+      "editable": "按业务直播状态显示，不任意换色。",
+      "review": ""
+    },
+    "264:1928": {
+      "name": "06 Feedback 反馈与提示类/Loading 加载状态",
+      "width": "conditional",
+      "height": "conditional",
+      "rules": [
+        "07",
+        "14"
+      ],
+      "protect": [
+        "itemSpacing",
+        "cornerRadius"
+      ],
+      "fixed": "方块加载为 160 × 160。内嵌、方块与覆盖加载保留所选变体的字样、图标和间距。覆盖加载沿用源蒙层。",
+      "editable": "列表内嵌随容器及内容，整页覆盖随实际视口。可换提示文案，只在允许安全中止时选带取消版。",
+      "review": "覆盖加载结束后切回实际页面状态。方块不随文案增大，检查实际可读性并避免重复蒙层。"
+    },
+    "266:720": {
+      "name": "04 Views 展示类/Live streaming 直播中",
+      "width": "content",
+      "height": "fixed",
+      "rules": [
+        "01",
+        "14"
+      ],
+      "protect": [
+        "paddingLeft",
+        "paddingRight",
+        "paddingTop",
+        "paddingBottom",
+        "itemSpacing",
+        "cornerRadius"
+      ],
+      "fixed": "高 32，图标 16，字体 16/22，保留深色半透明底和语义红图标。",
+      "editable": "按直播状态选择出现或移除，并定位于所属封面。状态和导航由所属业务组件承接。",
+      "review": "开播前和结束后的状态改用对应标签，不把「直播中」改成其他含义。"
+    },
+    "728:636": {
+      "name": "_Media Plain/图文列表",
+      "width": "container",
+      "height": "content",
+      "rules": [
+        "01",
+        "10",
+        "14"
+      ],
+      "protect": [
+        "paddingLeft",
+        "paddingRight",
+        "itemSpacing"
+      ],
+      "fixed": "随父组件列数保留外边距 16、列距 8 及 8/12/8 行距。",
+      "editable": "通过上层平铺图文选择列数，在内部网格配置项。",
+      "review": "此内部组件的导出可能不可见，用对应上层变体核对实际布局。"
+    },
+    "139:1153": {
+      "name": "_Media Plain/平铺图文项",
+      "width": "container",
+      "height": "content",
+      "rules": [
+        "01",
+        "10",
+        "14"
+      ],
+      "protect": [
+        "paddingTop",
+        "paddingBottom",
+        "itemSpacing"
+      ],
+      "fixed": "保持所选列的文字层级、图片形状和父件的已有覆盖。",
+      "editable": "替换图片和标题，适用列可换描述。单项宽按列宽，高随内容。",
+      "review": "使用上层的平铺图文行数约定与完整文案例外。"
+    },
+    "139:1074": {
+      "name": "_Media Card/卡片图文项",
+      "width": "container",
+      "height": "content",
+      "rules": [
+        "01",
+        "10",
+        "14"
+      ],
+      "protect": [
+        "paddingTop",
+        "paddingBottom",
+        "itemSpacing"
+      ],
+      "fixed": "保持父组件中的图片、文案样式、按钮高与原间距。",
+      "editable": "换图文、按钮文字与显隐，单项高度随所含内容。",
+      "review": "标题与描述各最多 2 行，明确完整文案除外。"
+    },
+    "137:623": {
+      "name": "_Image/图片项",
+      "width": "container",
+      "height": "container",
+      "rules": [
+        "01",
+        "14"
+      ],
+      "protect": [
+        "cornerRadius"
+      ],
+      "fixed": "四种圆角 16、12、8、0，按所选层级或父件已有覆盖。",
+      "editable": "换图、等比变宽或根据上层 custom 配置裁切。",
+      "review": "源内项默认正方形，位于图片比例变体或浮窗时按有效父组件规格。"
+    },
+    "94:373": {
+      "name": "_Segmented button/分段选项",
+      "width": "container",
+      "height": "fixed",
+      "rules": [
+        "01",
+        "07",
+        "14"
+      ],
+      "protect": [
+        "paddingLeft",
+        "paddingRight",
+        "paddingTop",
+        "paddingBottom",
+        "cornerRadius"
+      ],
+      "fixed": "高 40、圆角 20，文字 18/26、单行。保留原有内边距和选中态。",
+      "editable": "设置文案与状态，实际宽度由上层等分。",
+      "review": "自动布局小数照实际核实，保持文本和背景对齐。"
+    },
+    "646:788": {
+      "name": "_Menu/选择菜单项",
+      "width": "container",
+      "height": "fixed",
+      "rules": [
+        "01",
+        "09",
+        "13",
+        "14"
+      ],
+      "protect": [
+        "paddingLeft",
+        "paddingRight",
+        "paddingTop",
+        "paddingBottom",
+        "itemSpacing"
+      ],
+      "fixed": "菜单项高 48，单行文字 20/28，保持间距、分割线和状态样式。",
+      "editable": "调整文案、分割线、当前选中项及状态。",
+      "review": "匹配父菜单是否允许加宽。按压与禁用样式随所选变体，检查右侧勾选标记。"
+    },
+    "86:417": {
+      "name": "_Menu/动作菜单项",
+      "width": "container",
+      "height": "fixed",
+      "rules": [
+        "01",
+        "09",
+        "13",
+        "14"
+      ],
+      "protect": [
+        "paddingLeft",
+        "paddingRight",
+        "paddingTop",
+        "paddingBottom",
+        "itemSpacing"
+      ],
+      "fixed": "菜单项高 48，单行文字 20/28。危险动作使用警告样式并置于末项。",
+      "editable": "换名称、现有图标、分割线和状态。",
+      "review": "加宽时同步核对父件、所有子项和按压区域。"
+    },
+    "642:742": {
+      "name": "_Notification banner/操作区",
+      "width": "content",
+      "height": "source",
+      "rules": [
+        "01",
+        "11",
+        "14"
+      ],
+      "protect": [],
+      "fixed": "保留宿主的右侧操作关系，内部小按钮高 32，左右内边距 12。",
+      "editable": "换按钮文案，按宿主配置留出阅读空间。",
+      "review": "外部操作容器的高度可随父件已有覆盖，检查子按钮本身仍是 32。"
+    },
+    "101:535": {
+      "name": "_List/右侧内容",
+      "width": "content",
+      "height": "source",
+      "rules": [
+        "01",
+        "03",
+        "14"
+      ],
+      "protect": [],
+      "fixed": "保留子控件实际规范，列表小按钮高 32 且左右各 12。原件操作容器高 64，88 行的现有实例随行填充。",
+      "editable": "选按钮、箭头、更多、开关或勾选并编辑对应文案。",
+      "review": "操作区宽随内容，保持整行与子操作各自点击。"
+    },
+    "103:369": {
+      "name": "_List/左侧内容 88",
+      "width": "container",
+      "height": "source",
+      "rules": [
+        "01",
+        "02",
+        "03",
+        "11",
+        "14"
+      ],
+      "protect": [
+        "itemSpacing"
+      ],
+      "fixed": "88 列表的左侧区域采用 56 px 头像或图片、标题 20/28、副文 18/26、图文间距 12。",
+      "editable": "切换已有内容变体，替换标题、副文和图片，宽跟随实际空间。",
+      "review": "在通知浮窗中沿用浮窗父组件现有的高度与内容覆盖。列表行高按规则 03。"
+    },
+    "101:534": {
+      "name": "_List/左侧内容 64",
+      "width": "container",
+      "height": "source",
+      "rules": [
+        "01",
+        "02",
+        "03",
+        "14"
+      ],
+      "protect": [
+        "itemSpacing"
+      ],
+      "fixed": "64 列表左侧支持 32 px 头像或 24 px 图标，标题 20/28、图文距 12。",
+      "editable": "选择纯标题、头像或图标版，换标题与素材，宽跟随实际空间。",
+      "review": ""
+    },
+    "64:534": {
+      "name": "_Sheet/标题区",
+      "width": "container",
+      "height": "fixed",
+      "rules": [
+        "01",
+        "02",
+        "14"
+      ],
+      "protect": [
+        "paddingLeft",
+        "paddingRight",
+        "paddingTop",
+        "paddingBottom",
+        "itemSpacing"
+      ],
+      "fixed": "保留所选标题区的字体、内边距和操作结构。常规、二级、仅关闭三款高 56 px，带副标题款高 82 px。",
+      "editable": "根据标题、副标题、二级或关闭入口选择结构，调整标题文案。",
+      "review": "核对标题和副标题在变体内可读，保留底部弹窗内的左右 16 px 边距。"
+    },
+    "58:308": {
+      "name": "_Dialog/按钮组合",
+      "width": "container",
+      "height": "content",
+      "rules": [
+        "01",
+        "02",
+        "14"
+      ],
+      "protect": [
+        "itemSpacing"
+      ],
+      "fixed": "各按钮高 48，双按钮距 8。横排左侧为三级；强引导、常规确认或风险操作的右侧用一级、二级或警告。",
+      "editable": "选七种组合之一，编辑主次文案，按父容器分配宽度。",
+      "review": "单行横排常规每项建议最多 5 字，320 px 屏建议最多 4 字。精简后仍溢出时，仅「三级＋一级」可用现有竖排预设，一级在上。"
+    },
+    "130:413": {
+      "name": "_Subtab/页签指示器",
+      "width": "fixed",
+      "height": "fixed",
+      "rules": [
+        "01",
+        "14"
+      ],
+      "protect": [
+        "cornerRadius"
+      ],
+      "fixed": "选中指示器 16 × 4、圆角 2，保留绑定。",
+      "editable": "随当前选中项放置。",
+      "review": ""
+    },
+    "130:402": {
+      "name": "_Subtab/文字页签项",
+      "width": "content",
+      "height": "fixed",
+      "rules": [
+        "01",
+        "13",
+        "14"
+      ],
+      "protect": [],
+      "fixed": "文字项高 56，字号 22/32，保留选中色和指示器。",
+      "editable": "调整文案及当前状态，内容宽自动适应。",
+      "review": ""
+    },
+    "56:325": {
+      "name": "_Subtab/胶囊页签项",
+      "width": "content",
+      "height": "fixed",
+      "rules": [
+        "01",
+        "13",
+        "14"
+      ],
+      "protect": [
+        "paddingLeft",
+        "paddingRight",
+        "paddingTop",
+        "paddingBottom",
+        "cornerRadius"
+      ],
+      "fixed": "胶囊项高 40、圆角 20，字号 18/26 并保留内边距。",
+      "editable": "编辑文案，选择 selected、default 或 gray。",
+      "review": ""
+    },
+    "92:402": {
+      "name": "_Titlebar/右侧操作区",
+      "width": "content",
+      "height": "fixed",
+      "rules": [
+        "01",
+        "07",
+        "14"
+      ],
+      "protect": [
+        "paddingTop",
+        "paddingBottom",
+        "itemSpacing"
+      ],
+      "fixed": "高 56，槽位图标 24 × 24，操作间距 24。保留单色语义绑定。",
+      "editable": "按标题栏选择 1 至 3 个操作，替换已有占位实例。",
+      "review": "独立图标按钮规格不覆盖标题栏已有操作结构。"
+    },
+    "92:450": {
+      "name": "_Titlebar/页签组",
+      "width": "container",
+      "height": "fixed",
+      "rules": [
+        "01",
+        "07",
+        "13",
+        "14"
+      ],
+      "protect": [],
+      "fixed": "页签区高 56，沿用选中及未选中文字样式。保持两项或三项结构。",
+      "editable": "按页面选项数，换文案和当前选择，可随标题栏宽度。",
+      "review": "标题栏依照规则 13 保留允许的数量。"
+    },
+    "92:863": {
+      "name": "_Bottom tab/页签项",
+      "width": "container",
+      "height": "fixed",
+      "rules": [
+        "01",
+        "07",
+        "13",
+        "14"
+      ],
+      "protect": [
+        "paddingTop",
+        "paddingBottom"
+      ],
+      "fixed": "页签项高 49，文字 22/32，保留变体内边距及当前项色彩。",
+      "editable": "按上层等分宽度和切换选中项。",
+      "review": ""
+    },
+    "838:944": {
+      "name": "_Titlebar/双页签",
+      "width": "container",
+      "height": "fixed",
+      "rules": [
+        "01",
+        "07",
+        "13",
+        "14"
+      ],
+      "protect": [
+        "itemSpacing"
+      ],
+      "fixed": "双页签高 56，项间距 24。保留所选状态字样和单行规则。",
+      "editable": "编辑两项文案、切换选中项，适配页面可用宽度。",
+      "review": ""
+    },
+    "838:957": {
+      "name": "_Titlebar/三页签",
+      "width": "container",
+      "height": "fixed",
+      "rules": [
+        "01",
+        "07",
+        "13",
+        "14"
+      ],
+      "protect": [
+        "itemSpacing"
+      ],
+      "fixed": "三页签高 56，项间距 24。保留所选状态字样和单行规则。",
+      "editable": "编辑三项文案、切换选中项，适配页面可用宽度。",
+      "review": "320 px 屏且有三页签时建议每项两个字，右侧最多两项操作。"
+    },
+    "864:995": {
+      "name": "_Tag/标签文字",
+      "width": "content",
+      "height": "fixed",
+      "rules": [
+        "01",
+        "05",
+        "14"
+      ],
+      "protect": [],
+      "fixed": "标签文字 14/20 Medium，保留上层变体覆盖的文字颜色。",
+      "editable": "从上层标签实例更改标签文案，宽随内容。",
+      "review": ""
+    },
+    "906:894": {
+      "name": "_Feedback card/说明卡内容",
+      "width": "container",
+      "height": "content",
+      "rules": [
+        "01",
+        "07",
+        "14"
+      ],
+      "protect": [
+        "itemSpacing"
+      ],
+      "fixed": "保持标题、正文和图标的既有间距和文字样式。",
+      "editable": "切换标题显隐并换文案，高随内容。",
+      "review": "标题显示时图标与标题对齐，关闭时与正文首行对齐。"
+    },
+    "906:1018": {
+      "name": "06 Feedback 反馈与提示类/Notice bar 通告栏",
+      "width": "container",
+      "height": "content",
+      "rules": [
+        "07",
+        "14"
+      ],
+      "protect": [
+        "paddingLeft"
+      ],
+      "fixed": "最小高度 48，关闭区 48 × 48。保留所选状态的图标与色彩、文字 16/22 及原有留白。",
+      "editable": "选正确、错误或提醒，编辑提示文案。选无操作、弱引导或仅可关闭，文案自动换行。",
+      "review": "放在标题栏下方，内容随之下移。弱引导 2 至 4 字且整行可点，可关闭只点右侧，正文尽量两行。详细局部说明使用说明卡。"
+    },
+    "906:1019": {
+      "name": "06 Feedback 反馈与提示类/Feedback card 说明卡",
+      "width": "container",
+      "height": "content",
+      "rules": [
+        "07",
+        "14"
+      ],
+      "protect": [
+        "paddingLeft",
+        "paddingRight",
+        "paddingTop",
+        "paddingBottom",
+        "itemSpacing",
+        "cornerRadius"
+      ],
+      "fixed": "圆角 16、内边距 16，图标 24。标题 20/28、正文 18/26；保留所选状态的图标与 5% 浅背景。",
+      "editable": "编辑文字，标题可显隐，外框随父容器宽度和正文高度调整。",
+      "review": "紧贴相关内容；显标题时图标与标题居中对齐，隐藏标题时图标跟正文首行。整页信息用通告栏。"
+    },
+    "920:947": {
+      "name": "_Notice bar/交互区",
+      "width": "conditional",
+      "height": "fixed",
+      "rules": [
+        "01",
+        "07",
+        "14"
+      ],
+      "protect": [
+        "paddingLeft",
+        "paddingRight"
+      ],
+      "fixed": "交互区高 48，可关闭的热区为 48 × 48。保留右侧间距和符号。",
+      "editable": "在无操作、弱引导、可关闭间切换，弱引导文案用 2 至 4 字。",
+      "review": "弱引导整行可点，可关闭仅右侧热区可点。保留所选变体的交互范围。"
+    }
+  },
+  "icons": {
+    "width": "fixed",
+    "height": "fixed",
+    "rules": [
+      "01",
+      "14"
+    ],
+    "protect": [],
+    "fixed": "独立图标沿用当前源组件的 24 × 24 边界、造型和线面风格。单色用适用的语义变量，品牌多色图标保留原色。",
+    "editable": "按业务替换合法图标、款式、方向或状态，按明暗背景及内容语义选择颜色变量。",
+    "review": "保留父组件里已有的尺寸与颜色覆盖，如列表箭头 16、通告栏图标 20、方块加载约 56。核对使用位置与图形和点击区域，独立图标按钮使用专用规则。"
+  }
+}

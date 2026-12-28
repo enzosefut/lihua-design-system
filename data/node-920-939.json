@@ -1,0 +1,1 @@
+{"id":"920:939","name":"交互=无操作","type":"COMPONENT","x":24,"y":24,"w":16,"h":48,"visible":true,"r":0,"layout":"HORIZONTAL","gap":0,"pad":[0,8,0,8],"sizing":["HUG","FIXED"],"bound":{},"key":"0242e5d29d7b7c0cfee465a13e31f18c6733c3c5","properties":{"交互":"无操作"},"description":"仅展示信息，不提供点击入口。保留 16 px 右边距。","children":[]}
